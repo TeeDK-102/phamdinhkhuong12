@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt lịch khám - ClinicCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="brand">🏥 ClinicCare</a>
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="booking.html" class="active">Đặt lịch khám</a></li>
+        <li><a href="admin.html">Tra cứu &amp; Quản lý</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="form-card">
+      <h2>Đặt lịch khám bệnh</h2>
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field" data-field="fullName">
+            <label for="fullName">Họ tên bệnh nhân <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Nguyễn Văn A" autocomplete="name">
+            <span class="error"></span>
+          </div>
+
+          <div class="field" data-field="phone">
+            <label for="phone">Số điện thoại <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="0912345678" maxlength="10" inputmode="numeric" autocomplete="tel">
+            <span class="error"></span>
+          </div>
+
+          <div class="field full" data-field="email">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="email@example.com" autocomplete="email">
+            <span class="error"></span>
+          </div>
+
+          <div class="field" data-field="department">
+            <label for="department">Khoa khám <span class="req">*</span></label>
+            <select id="department" name="department">
+              <option value="">-- Chọn khoa --</option>
+              <option value="Nội">Nội</option>
+              <option value="Ngoại">Ngoại</option>
+              <option value="Nhi">Nhi</option>
+              <option value="Răng Hàm Mặt">Răng Hàm Mặt</option>
+            </select>
+            <span class="error"></span>
+          </div>
+
+          <div class="field" data-field="date">
+            <label for="date">Ngày khám <span class="req">*</span></label>
+            <input type="date" id="date" name="date">
+            <span class="error"></span>
+          </div>
+
+          <div class="field full" data-field="slot">
+            <label for="slot">Khung giờ khám <span class="req">*</span></label>
+            <select id="slot" name="slot">
+              <option value="">-- Chọn khung giờ --</option>
+              <optgroup label="Buổi sáng">
+                <option value="Sáng: 08:00 - 11:30">Sáng: 08:00 - 11:30</option>
+              </optgroup>
+              <optgroup label="Buổi chiều">
+                <option value="Chiều: 13:30 - 17:00">Chiều: 13:30 - 17:00</option>
+              </optgroup>
+            </select>
+            <span class="error"></span>
+          </div>
+
+          <div class="field full" data-field="symptoms">
+            <label for="symptoms">Triệu chứng bệnh <span class="req">*</span></label>
+            <textarea id="symptoms" name="symptoms" rows="4" placeholder="Mô tả ngắn gọn các triệu chứng của bạn..."></textarea>
+            <span class="error"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Đặt lịch</button>
+          <button type="reset" class="btn btn-secondary" id="resetBtn">Nhập lại</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Modal thông báo thành công (tùy chỉnh, không dùng alert) -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="icon">✓</div>
+      <h3 id="modalTitle">Đặt lịch thành công!</h3>
+      <p>Mã lịch hẹn của bạn là:</p>
+      <div class="code" id="modalCode">CC-0000-01012026</div>
+      <p id="modalInfo" class="count"></p>
+      <div class="modal-actions">
+        <a href="admin.html" class="btn">Xem lịch hẹn</a>
+        <button type="button" class="btn btn-secondary" id="closeModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">&copy; 2026 ClinicCare - Hệ thống đặt lịch khám bệnh</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

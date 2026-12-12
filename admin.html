@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra cứu &amp; Quản lý lịch hẹn - ClinicCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="brand">🏥 ClinicCare</a>
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="booking.html">Đặt lịch khám</a></li>
+        <li><a href="admin.html" class="active">Tra cứu &amp; Quản lý</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2 style="color:var(--primary);margin-bottom:14px;">Tra cứu &amp; Quản lý lịch hẹn</h2>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Tìm theo số điện thoại hoặc mã lịch hẹn..." aria-label="Tìm kiếm">
+      <select id="sortSelect" aria-label="Sắp xếp theo ngày khám">
+        <option value="asc">Ngày khám: Tăng dần</option>
+        <option value="desc">Ngày khám: Giảm dần</option>
+      </select>
+      <select id="statusFilter" aria-label="Lọc theo trạng thái">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Chờ xác nhận">Chờ xác nhận</option>
+        <option value="Đã xác nhận">Đã xác nhận</option>
+        <option value="Đã hủy">Đã hủy</option>
+      </select>
+      <button type="button" class="btn btn-secondary" id="seedBtn" title="Thêm vài lịch hẹn mẫu để thử nghiệm">Thêm dữ liệu mẫu</button>
+    </div>
+
+    <p class="count" id="resultCount"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã lịch hẹn</th>
+            <th>Họ tên</th>
+            <th>Số điện thoại</th>
+            <th>Khoa</th>
+            <th>
+              <button type="button" id="sortHeader" style="all:unset;cursor:pointer;font-weight:700;" title="Bấm để đổi chiều sắp xếp">
+                Ngày giờ khám <span id="sortArrow">▲</span>
+              </button>
+            </th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">&copy; 2026 ClinicCare - Hệ thống đặt lịch khám bệnh</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
